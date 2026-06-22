@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: oms-postgres
+    environment:
+      POSTGRES_USER: oms_user
+      POSTGRES_PASSWORD: oms_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
+
+  redis:
+    image: redis:7
+    container_name: oms-redis
+    ports:
+      - "6379:6379"
+
+volumes:
+  postgres_data:

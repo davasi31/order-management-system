@@ -1,0 +1,8 @@
+target/
+*.class
+*.jar
+.env
+*.iml
+.idea/
+__MACOSX/
+.DS_Store
